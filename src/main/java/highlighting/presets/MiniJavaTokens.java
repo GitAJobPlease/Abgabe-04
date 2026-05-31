@@ -17,12 +17,46 @@ public final class MiniJavaTokens {
   // defined by a regular expression and a colour. Optionally, a specific capturing group within the
   // pattern can be selected as the "highlighted" region.
   public static List<Token> defaultTokens() {
-    return List.of(
-        // Example: string literals (students should define further tokens below)
-        Token.of(Pattern.compile("\"([^\"\\\\]|\\\\.)*\""), MiniJavaColours.STRING_LITERAL_COLOUR)
+          return List.of(
 
-        // TODO: Define additional tokens for MiniJava, e.g. character literals, keywords,
-        // annotations, comments, identifiers, numbers, operators, etc.
-        );
-  }
+              // Javadoc comments
+              Token.of(
+                  Pattern.compile("/\\*\\*(.|\\R)*?\\*/"),
+                  MiniJavaColours.JAVADOC_COMMENT_COLOUR),
+
+              // Block comments
+              Token.of(
+                  Pattern.compile("/\\*(.|\\R)*?\\*/"),
+                  MiniJavaColours.BLOCK_COMMENT_COLOUR),
+
+              // Line comments
+              Token.of(
+                  Pattern.compile("//.*"),
+                  MiniJavaColours.LINE_COMMENT_COLOUR),
+
+              // String literals
+              Token.of(
+                  Pattern.compile("\"([^\"\\\\]|\\\\.)*\""),
+                  MiniJavaColours.STRING_LITERAL_COLOUR),
+
+              // Character literals
+              Token.of(
+                  Pattern.compile("'([^'\\\\]|\\\\.)'"),
+                  MiniJavaColours.CHAR_LITERAL_COLOUR),
+
+              // Annotations
+              Token.of(
+                  Pattern.compile("@[A-Za-z_][A-Za-z0-9_]*"),
+                  MiniJavaColours.ANNOTATION_COLOUR),
+
+              // Keywords
+              Token.of(
+                  Pattern.compile(
+                      "\\b(package|import|class|public|private|protected|final|return|null|new|if|else|while|for|static|void|int|boolean|char|true|false)\\b"),
+                  MiniJavaColours.KEYWORD_COLOUR)
+
+              // Optional später:
+              // Zahlen, Identifier, Operatoren usw.
+          );
+      }
 }
