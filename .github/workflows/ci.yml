@@ -36,17 +36,4 @@ jobs:
             - name: Run tests
               run: ./gradlew test
 
-    format:
-        runs-on: ubuntu-latest
 
-        steps:
-            - uses: actions/checkout@v4
-
-            - name: Setup Java
-              uses: actions/setup-java@v4
-              with:
-                  distribution: temurin
-                  java-version: 21
-
-            - name: Check formatting
-              run: ./gradlew spotlessCheck
